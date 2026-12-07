@@ -2,7 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { useExercisePicker } from "@/lib/providers/ExercisePickerProvider";
 import { EQUIPMENT_OPTIONS, MUSCLE_GROUPS } from "@/const";
 

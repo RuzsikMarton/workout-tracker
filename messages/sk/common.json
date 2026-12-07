@@ -29,6 +29,7 @@
       "EXERCISE_NOT_FOUND": "Požadovaný cvik nebol nájdený.",
       "FAILED_TO_CREATE_EXERCISE": "Nepodarilo sa vytvoriť cvik. Skúste to prosím neskôr znova.",
       "SET_NOT_FOUND": "Požadovaná séria cviku nebola nájdená.",
+      "MAX_SETS_REACHED": "Maximálne 10 sérií / cvik.",
       "FAILED_TO_CREATE_EXERCISE_SET": "Nepodarilo sa vytvoriť sériu cviku. Skúste to prosím neskôr znova.",
       "FAILED_TO_UPDATE_EXERCISE_SET": "Nepodarilo sa aktualizovať sériu cviku. Skúste to prosím neskôr znova.",
       "FAILED_TO_DELETE_EXERCISE_SET": "Nepodarilo sa vymazať sériu cviku. Skúste to prosím neskôr znova."

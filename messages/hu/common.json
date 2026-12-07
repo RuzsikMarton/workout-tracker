@@ -29,6 +29,7 @@
       "EXERCISE_NOT_FOUND": "A kért gyakorlat nem található.",
       "FAILED_TO_CREATE_EXERCISE": "Sikertelen gyakorlat létrehozása. Kérjük, próbáld meg később újra.",
       "SET_NOT_FOUND": "A kért sorozat nem található.",
+      "MAX_SETS_REACHED": "Maximális sorozatszám 10/gyakorlat.",
       "FAILED_TO_CREATE_EXERCISE_SET": "Sikertelen gyakorlat sorozat létrehozása. Kérjük, próbáld meg később újra.",
       "FAILED_TO_UPDATE_EXERCISE_SET": "Sikertelen gyakorlat sorozat frissítése. Kérjük, próbáld meg később újra.",
       "FAILED_TO_DELETE_EXERCISE_SET": "Sikertelen gyakorlat sorozat törlése. Kérjük, próbáld meg később újra."

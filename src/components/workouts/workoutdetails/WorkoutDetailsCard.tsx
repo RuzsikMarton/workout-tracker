@@ -3,7 +3,7 @@
 import { Exercise, ExerciseSet } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import { CldImage } from "next-cloudinary";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 const WorkoutDetailsCard = ({
   exercise,

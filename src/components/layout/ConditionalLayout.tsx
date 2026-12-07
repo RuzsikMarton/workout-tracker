@@ -1,6 +1,8 @@
 "use client";
+// Conditional layout for header/footer
+// will get rid later
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 import { Role } from "@prisma/client";

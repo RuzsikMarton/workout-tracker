@@ -4,9 +4,8 @@ import { Button } from "@/components/ui/button";
 import { SignInInput, signInSchema } from "@/lib/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SubmitHandler, useForm } from "react-hook-form";
-import Link from "next/link";
+import { Link, useRouter } from "@/i18n/navigation";
 import { signInAction } from "@/lib/actions/auth";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 interface SignInFormProps {

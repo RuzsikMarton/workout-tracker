@@ -155,6 +155,9 @@ export async function createExerciseSetAction(
     }
 
     const lastSetNumber = exercise.sets[0]?.setNumber ?? 0;
+    // checking max sets, setNumber is enough because of delete logic
+    if (lastSetNumber > 9) return { ok: false, code: "MAX_SETS_REACHED" };
+
     const newSet = await prisma.exerciseSet.create({
       data: {
         workoutExerciseId: exerciseId,

@@ -1,6 +1,6 @@
 import SignInForm from "@/components/auth/SignInForm";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({
   params,

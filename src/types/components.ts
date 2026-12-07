@@ -13,7 +13,6 @@ export interface FooterProps {
     sk: string;
     hu: string;
   };
-  disabled: boolean;
 }
 
 export interface InstallGuide {

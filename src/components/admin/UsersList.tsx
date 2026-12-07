@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { PaginationWithLinks } from "../ui/pagination-with-links";
 import { Button } from "../ui/button";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { Save, Trash2, Trash2Icon } from "lucide-react";
 import {
   deleteUsersAdmin,
@@ -249,7 +250,7 @@ const UsersList = ({
                   {user.name}
                 </td>
                 <td className="border px-2 md:px-4 py-2 text-sm">
-                  <span className="block truncate max-w-[100px] md:max-w-none">
+                  <span className="block truncate max-w-25 md:max-w-none">
                     {user.email}
                   </span>
                 </td>

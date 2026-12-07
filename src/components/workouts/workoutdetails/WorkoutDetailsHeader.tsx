@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { deleteWorkoutAction } from "@/lib/actions/workouts";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import {
   AlertDialog,

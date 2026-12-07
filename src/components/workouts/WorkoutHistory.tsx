@@ -3,7 +3,7 @@
 import { Info, SearchX } from "lucide-react";
 import { PaginationWithLinks } from "../ui/pagination-with-links";
 import { Button } from "../ui/button";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Workout } from "@prisma/client";
 

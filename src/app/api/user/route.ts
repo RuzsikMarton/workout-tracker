@@ -1,7 +1,7 @@
 import { requireSession } from "@/lib/auth-helpers";
 import { getUserProfile } from "@/lib/data/get-profile";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const session = await requireSession();
     if (!session) {

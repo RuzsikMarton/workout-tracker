@@ -2,8 +2,7 @@
 
 import { navLinks } from "@/const";
 import { NavigationProps } from "@/types";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect } from "react";
 
 interface MobileNavProps extends NavigationProps {

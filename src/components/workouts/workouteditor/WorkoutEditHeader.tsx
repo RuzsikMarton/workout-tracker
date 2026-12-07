@@ -20,7 +20,7 @@ import {
 import { WorkoutWithExercises } from "@/types";
 import { ArrowBigLeft, SquarePen, Trash2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useDebouncedCallback } from "use-debounce";

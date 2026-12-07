@@ -2,14 +2,13 @@
 
 import { Button } from "../ui/button";
 import TimerWorkout from "./TimerWorkout";
-import Link from "next/link";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import {
   createWorkoutAction,
   deleteWorkoutAction,
 } from "@/lib/actions/workouts";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { WorkoutWithPartialExercises } from "@/types";
 import {
   AlertDialog,

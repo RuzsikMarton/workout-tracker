@@ -5,8 +5,8 @@ import { FaGithub, FaFacebook, FaLinkedin } from "react-icons/fa";
 import { Dumbbell, Mail } from "lucide-react";
 import LanguageSelector from "./LanguageSelector";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { isStandalone } from "@/lib/pwa/detection";
+import { Link } from "@/i18n/navigation";
 
 const Footer = () => {
   const [standalone, setStandalone] = useState(false);
@@ -44,7 +44,7 @@ const Footer = () => {
               </span>
             </Link>
             <div className="w-full max-w-48">
-              <LanguageSelector data={languageData} disabled={standalone} />
+              <LanguageSelector data={languageData} />
             </div>
           </div>
 

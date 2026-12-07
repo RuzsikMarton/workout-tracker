@@ -3,7 +3,7 @@
 import { Exercise } from "@/types";
 import { Button } from "../ui/button";
 import { Info, Loader2, Plus } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { createWorkoutExerciseAction } from "@/lib/actions/workouts";
 import { toast } from "sonner";

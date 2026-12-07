@@ -1,5 +1,4 @@
-import Link from "next/link";
-import React from "react";
+import { Link } from "@/i18n/navigation";
 
 const PrivacyPolicyPage = () => {
   return (

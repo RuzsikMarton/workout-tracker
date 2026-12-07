@@ -15,7 +15,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { Viewport } from "next";
 import CookieBanner from "@/components/CookieBanner";
 import BackToTopButton from "@/components/layout/BackToTopButton";
-import Script from "next/script";
 import IosPwaSplash from "@/components/IosPwaSplash";
 
 interface LayoutProps {

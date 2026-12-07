@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { MultiSelect } from "@/components/ui/multi-select";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useForm, Controller, SubmitHandler } from "react-hook-form";
 import { CreateExerciseData } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";

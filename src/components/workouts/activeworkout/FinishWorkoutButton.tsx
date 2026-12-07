@@ -13,7 +13,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { SaveAll } from "lucide-react";
+import { Loader2Icon, SaveAll } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface FinishWorkoutButtonProps {
@@ -36,8 +36,12 @@ const FinishWorkoutButton = ({
           disabled={isPending}
           className={`bg-brand-primary/80 dark:bg-brand-primary/55 hover:bg-brand-hover/85 dark:hover:bg-brand-hover/50 text-white hover:text-white active:scale-95 transition-transform duration-150 ${className ?? ""}`}
         >
-          <SaveAll className="h-4 w-4" />
-          <span className="inline">
+          {isPending ? (
+            <Loader2Icon className="animate-spin size-4" />
+          ) : (
+            <SaveAll className="size-4" />
+          )}
+          <span className="hidden md:inline">
             {isPending ? t("completing") : t("completeButton")}
           </span>
         </Button>

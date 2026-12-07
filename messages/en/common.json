@@ -29,6 +29,7 @@
       "EXERCISE_NOT_FOUND": "The requested exercise was not found.",
       "FAILED_TO_CREATE_EXERCISE": "Failed to create exercise. Please try again later.",
       "SET_NOT_FOUND": "The requested exercise set was not found.",
+      "MAX_SETS_REACHED": "Max 10 sets per exercise.",
       "FAILED_TO_CREATE_EXERCISE_SET": "Failed to create exercise set. Please try again later.",
       "FAILED_TO_UPDATE_EXERCISE_SET": "Failed to update exercise set. Please try again later.",
       "FAILED_TO_DELETE_EXERCISE_SET": "Failed to delete exercise set. Please try again later."

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import MobileNav from "./MobileNav";
 import Nav from "./Nav";
-import Link from "next/link";
+import { Link, useRouter } from "@/i18n/navigation";
 import { ThemeToggle } from "../theme-toggle";
 import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
@@ -29,7 +29,6 @@ import {
 import { Role } from "@prisma/client";
 import { signOutAction } from "@/lib/actions/auth";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 
 interface HeaderProps {
   publicSession: {

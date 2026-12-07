@@ -7,7 +7,7 @@ import { ChevronDown } from "lucide-react";
 import { Locale } from "@/i18n/routing";
 import { FooterProps } from "@/types";
 
-const LanguageSelector = ({ data, disabled }: FooterProps) => {
+const LanguageSelector = ({ data }: FooterProps) => {
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
@@ -35,7 +35,7 @@ const LanguageSelector = ({ data, disabled }: FooterProps) => {
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        disabled={isPending || disabled}
+        disabled={isPending}
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-full border border-primary/15 bg-background/70 px-4 py-2 text-sm font-medium shadow-none transition-colors hover:border-brand-primary/40 hover:bg-brand-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-50"
       >
@@ -58,7 +58,7 @@ const LanguageSelector = ({ data, disabled }: FooterProps) => {
               type="button"
               role="option"
               aria-selected={locale === lang.code}
-              disabled={isPending || disabled}
+              disabled={isPending}
               onClick={() => handleLanguageChange(lang.code)}
               className={`w-full rounded-lg px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary disabled:cursor-not-allowed disabled:opacity-50 ${
                 locale === lang.code

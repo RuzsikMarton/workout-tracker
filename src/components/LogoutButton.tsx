@@ -7,7 +7,7 @@ import { Loader2, LogOut } from "lucide-react";
 import { Button } from "./ui/button";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 
 const LogoutButton = () => {
   const t = useTranslations("Nav");
