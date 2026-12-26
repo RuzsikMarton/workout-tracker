@@ -55,7 +55,7 @@ const SelectedExerciseCard = ({
       setError(null);
       try {
         const res = await removeWorkoutExerciseAction(workoutExercise.id);
-        if (!res?.ok) {
+        if (!res.ok) {
           setError(
             res.code
               ? errorT(res.code)
@@ -143,12 +143,6 @@ const SelectedExerciseCard = ({
             </div>
           </div>
         </div>
-        {error && (
-          <div className="flex items-center gap-1 px-2 py-1 text-xs text-destructive bg-destructive/10 rounded-b border-x border-b border-destructive/30">
-            <AlertCircle className="h-3 w-3 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
         {workoutExercise.sets.length === 0 ? (
           <div className="flex-center py-8 text-muted-foreground">
             <div className="text-center">
@@ -159,6 +153,12 @@ const SelectedExerciseCard = ({
           workoutExercise.sets.map((set) => (
             <SelectedExerciseSet key={set.id} set={set} />
           ))
+        )}
+        {error && (
+          <div className="flex items-center mt-2 gap-1 px-2 py-1 text-xs text-destructive bg-destructive/10 rounded border border-destructive/30">
+            <AlertCircle className="h-3 w-3 shrink-0" />
+            <span>{error}</span>
+          </div>
         )}
         <div
           className={cn(isAddingPending && "pointer-events-none opacity-70")}

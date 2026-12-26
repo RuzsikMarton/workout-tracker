@@ -20,7 +20,7 @@ const ActiveWorkoutPage = async () => {
   return (
     <div className="page-main app-layout">
       <div className="w-full">
-        <PageTitle title={t("title")} />
+        <PageTitle title={t("title")} className="hidden md:block" />
         <ActiveWorkoutClient
           activeWorkout={data.activeWorkout}
           totalVolume={data.totalVolume}

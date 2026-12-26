@@ -27,6 +27,7 @@
       "FAILED_TO_ADD_EXERCISES_TO_WORKOUT": "Nepodarilo sa pridať cviky do tréningu. Skúste to prosím neskôr znova.",
       "FAILED_TO_REMOVE_EXERCISE_FROM_WORKOUT": "Nepodarilo sa odstrániť cvik z tréningu. Skúste to prosím neskôr znova.",
       "EXERCISE_NOT_FOUND": "Požadovaný cvik nebol nájdený.",
+      "TOO_MANY_EXERCISES": "Príliš veľa cvikov. Max 10.",
       "FAILED_TO_CREATE_EXERCISE": "Nepodarilo sa vytvoriť cvik. Skúste to prosím neskôr znova.",
       "SET_NOT_FOUND": "Požadovaná séria cviku nebola nájdená.",
       "MAX_SETS_REACHED": "Maximálne 10 sérií / cvik.",
@@ -226,7 +227,8 @@
     "title": "Pridať cviky",
     "subtitle": "Pridajte cviky do svojho tréningu výberom z nižšie uvedeného zoznamu.",
     "addButton": "Pridať vybrané cviky",
-    "adding": "Pridávanie cvikov..."
+    "adding": "Pridávanie cvikov...",
+    "max_10": "Max 10 pridaných cvikov."
   },
   "workoutSheetFilter": {
     "muscle": "Svalová skupina",

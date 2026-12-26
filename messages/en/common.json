@@ -27,6 +27,7 @@
       "FAILED_TO_ADD_EXERCISES_TO_WORKOUT": "Failed to add exercise(s) to workout. Please try again later.",
       "FAILED_TO_REMOVE_EXERCISE_FROM_WORKOUT": "Failed to remove exercise from workout. Please try again later.",
       "EXERCISE_NOT_FOUND": "The requested exercise was not found.",
+      "TOO_MANY_EXERCISES": "Too many exercises selected. Max 10 allowed.",
       "FAILED_TO_CREATE_EXERCISE": "Failed to create exercise. Please try again later.",
       "SET_NOT_FOUND": "The requested exercise set was not found.",
       "MAX_SETS_REACHED": "Max 10 sets per exercise.",
@@ -226,7 +227,8 @@
     "title": "Add Exercises",
     "subtitle": "Add exercises to your workout by selecting them from the list below.",
     "addButton": "Add Selected Exercises",
-    "adding": "Adding exercises..."
+    "adding": "Adding exercises...",
+    "max_10": "You can only add up to 10 exercises."
   },
   "workoutSheetFilter": {
     "muscle": "Muscle",

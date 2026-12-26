@@ -11,7 +11,7 @@ interface MobileNavProps extends NavigationProps {
 }
 
 const MobileNav = ({ data, ComponentStyles, setIsOpen }: MobileNavProps) => {
-  const pathname = usePathname().slice(3) || "/";
+  const pathname = usePathname();
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";

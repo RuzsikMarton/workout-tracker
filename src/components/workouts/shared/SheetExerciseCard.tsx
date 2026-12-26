@@ -4,23 +4,34 @@ import { useExercisePicker } from "@/lib/providers/ExercisePickerProvider";
 import { ExercisePrisma } from "@/types";
 import { useTranslations } from "next-intl";
 import { CldImage } from "next-cloudinary";
+import { cn } from "@/lib/utils";
 
-const SheetExerciseCard = ({ exercise }: { exercise: ExercisePrisma }) => {
+const SheetExerciseCard = ({
+  exercise,
+  disabled,
+}: {
+  exercise: ExercisePrisma;
+  disabled?: boolean;
+}) => {
   const { toggleSelectExercise, isSelected } = useExercisePicker();
   const selected = isSelected(exercise.id);
   const t = useTranslations(exercise.name);
 
   return (
-    <div
+    <button
       onClick={() => toggleSelectExercise(exercise.id)}
-      className="w-full border-b last:border-0 cursor-pointer"
+      className={"w-full border-b last:border-0 cursor-pointer"}
+      disabled={disabled}
     >
       <div
-        className={`flex-start p-4 gap-4 transition-colors ${
+        className={cn(
+          "flex-start p-4 gap-4 transition-colors",
           selected
             ? "bg-red-700/5 hover:bg-red-700/15 border-l-4 border-l-red-700 ml-1"
-            : "hover:bg-muted-foreground/10"
-        }`}
+            : !selected && disabled
+              ? "opacity-50"
+              : "hover:bg-muted-foreground/10",
+        )}
       >
         <div className="flex-center w-16 h-16 shrink-0 rounded-full overflow-hidden bg-border">
           {" "}
@@ -36,7 +47,7 @@ const SheetExerciseCard = ({ exercise }: { exercise: ExercisePrisma }) => {
 
         <p className="flex-1 min-w-0">{t("name")}</p>
       </div>
-    </div>
+    </button>
   );
 };
 

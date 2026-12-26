@@ -27,6 +27,7 @@
       "FAILED_TO_ADD_EXERCISES_TO_WORKOUT": "Sikertelen gyakorlatok hozzáadása az edzéshez. Kérjük, próbáld meg később újra.",
       "FAILED_TO_REMOVE_EXERCISE_FROM_WORKOUT": "Sikertelen gyakorlat eltávolítása az edzésből. Kérjük, próbáld meg később újra.",
       "EXERCISE_NOT_FOUND": "A kért gyakorlat nem található.",
+      "TOO_MANY_EXERCISES": "Túl sok gyakorlat. Max 10.",
       "FAILED_TO_CREATE_EXERCISE": "Sikertelen gyakorlat létrehozása. Kérjük, próbáld meg később újra.",
       "SET_NOT_FOUND": "A kért sorozat nem található.",
       "MAX_SETS_REACHED": "Maximális sorozatszám 10/gyakorlat.",
@@ -226,7 +227,8 @@
     "title": "Gyakorlatok hozzáadása",
     "subtitle": "Válaszd ki a gyakorlatokat a listából, hogy hozzáadd őket az edzésedhez.",
     "addButton": "Kiválasztott gyakorlatok hozzáadása",
-    "adding": "Gyakorlatok hozzáadása..."
+    "adding": "Gyakorlatok hozzáadása...",
+    "max_10": "Legfeljebb 10 gyakorlat adható hozzá."
   },
   "workoutSheetFilter": {
     "muscle": "Célizom",

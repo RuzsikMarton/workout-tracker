@@ -5,7 +5,8 @@ import { NavigationProps } from "@/types";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const Nav = ({ data }: NavigationProps) => {
-  const pathname = usePathname().slice(3) || "/";
+  const pathname = usePathname();
+
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";

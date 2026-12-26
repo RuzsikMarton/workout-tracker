@@ -79,6 +79,7 @@ const ActiveWorkoutClient = ({
     <ExercisePickerProvider
       workoutId={activeWorkout.id}
       exercises={sheetExercises}
+      existingCount={activeWorkout.workoutExercises.length}
     >
       <ActiveWorkoutHeader
         activeWorkout={activeWorkout}

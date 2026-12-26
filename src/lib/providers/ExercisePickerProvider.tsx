@@ -21,8 +21,9 @@ import {
   useTransition,
 } from "react";
 import { createWorkoutExerciseAction } from "../actions/workouts";
-import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { CircleAlertIcon } from "lucide-react";
 
 type Ctx = {
   open: () => void;
@@ -50,10 +51,12 @@ export const useExercisePicker = () => {
 export function ExercisePickerProvider({
   workoutId,
   exercises,
+  existingCount,
   children,
 }: {
   workoutId: string;
   exercises: ExercisePrisma[];
+  existingCount: number;
   children: React.ReactNode;
 }) {
   const t = useTranslations("workoutSheet");
@@ -63,24 +66,30 @@ export function ExercisePickerProvider({
     new Set(),
   );
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [isFilterPending, startFilterTransition] = useTransition();
 
   const searchParams = useSearchParams();
   const equipment = searchParams.get("equipment") || "";
   const muscleGroup = searchParams.get("muscleGroup") || "";
 
-  const toggleSelectExercise = useCallback((id: string) => {
-    setSelectedExercises((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  }, []);
+  const toggleSelectExercise = useCallback(
+    (id: string) => {
+      setSelectedExercises((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) {
+          next.delete(id);
+        } else {
+          if (existingCount + next.size < 10) {
+            next.add(id);
+            return next;
+          }
+          return prev;
+        }
+        return next;
+      });
+    },
+    [existingCount],
+  );
 
   const isSelected = useCallback(
     (id: string) => {
@@ -129,24 +138,23 @@ export function ExercisePickerProvider({
   }, [exercises, equipment, muscleGroup]);
 
   const handleAddSelected = async () => {
-    setError(null);
     try {
       setPending(true);
       const exerciseIds = Array.from(selectedExercises);
       const res = await createWorkoutExerciseAction(workoutId, exerciseIds);
-      if (!res?.ok) {
-        setError(
-          res.code
-            ? errorT(res.code)
-            : "Failed to add exercises. Please try again.",
-        );
+      if (!res.ok) {
+        if (res.code) {
+          toast.error(errorT(res.code));
+        } else {
+          toast.error("Failed to add exercises. Please try again.");
+        }
         return;
       }
       setSelectedExercises(new Set());
       close();
     } catch (err) {
       console.error(err);
-      setError("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setPending(false);
     }
@@ -167,15 +175,6 @@ export function ExercisePickerProvider({
             <SheetDescription>{t("subtitle")}</SheetDescription>
           </SheetHeader>
           <div>
-            {error && (
-              <div className="mx-2 bg-red-100 border border-red-500 text-red-600 p-2 rounded mb-4">
-                <div className="flex gap-1 items-center">
-                  <CircleAlert size={16} />
-                  <h1 className="font-semibold">Error</h1>
-                </div>
-                {error}
-              </div>
-            )}
             <SheetExerciseFilter />
             <div className="flex flex-col items-center mt-4">
               {isFilterPending ? (
@@ -184,13 +183,27 @@ export function ExercisePickerProvider({
                 </div>
               ) : (
                 filteredExercises.map((exercise) => (
-                  <SheetExerciseCard key={exercise.id} exercise={exercise} />
+                  <SheetExerciseCard
+                    key={exercise.id}
+                    exercise={exercise}
+                    disabled={
+                      pending ||
+                      (!isSelected(exercise.id) &&
+                        existingCount + selectedExercises.size >= 10)
+                    }
+                  />
                 ))
               )}
             </div>
           </div>
           {!!selectedExercises.size && (
             <div className="sticky bottom-10 left-0 right-0 px-4">
+              {existingCount + selectedExercises.size >= 10 && (
+                <div className="flex items-center px-2 py-1 mb-2 border border-amber-600 rounded-lg bg-amber-600/20 text-amber-500">
+                  <CircleAlertIcon className="inline mr-1 size-4" />
+                  <span className="text-sm">{t("max_10")}</span>
+                </div>
+              )}
               <Button
                 className="w-full hover:bg-primary disabled:opacity-100 disabled:bg-foreground"
                 size={"lg"}

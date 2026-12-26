@@ -480,16 +480,28 @@ export async function createWorkoutExerciseAction(
     if (!workout) {
       return { ok: false, code: "WORKOUT_NOT_FOUND" };
     }
-    const startOrder = workout.workoutExercises[0]?.order ?? 0;
+
+    const startOrderNumber = workout.workoutExercises[0]?.order ?? 0;
+
+    if (startOrderNumber + exerciseIds.length > 10) {
+      return { ok: false, code: "TOO_MANY_EXERCISES" };
+    }
 
     await prisma.workoutExercise.createMany({
       data: exerciseIds.map((exerciseId, index) => ({
         workoutId: workout.id,
         exerciseId: exerciseId,
-        order: startOrder + index + 1,
+        order: startOrderNumber + index + 1,
       })),
     });
-    revalidatePath("/workouts/active");
+    revalidatePath("/workouts");
+
+    if (workout.status === "IN_PROGRESS") {
+      revalidatePath("/workouts/active");
+    } else {
+      revalidatePath(`/workouts/${workout.id}`);
+      revalidatePath(`/workouts/${workout.id}/edit`);
+    }
     return { ok: true, workoutId: workout.id };
   } catch (error) {
     console.error("Error adding exercises to workout:", error);

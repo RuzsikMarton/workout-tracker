@@ -14,7 +14,11 @@ const WorkoutEditorClient = ({
   sheetExercises: ExercisePrisma[];
 }) => {
   return (
-    <ExercisePickerProvider workoutId={workout.id} exercises={sheetExercises}>
+    <ExercisePickerProvider
+      workoutId={workout.id}
+      exercises={sheetExercises}
+      existingCount={workout.workoutExercises.length}
+    >
       <WorkoutEditHeader workout={workout} />
       <div className="page-container my-4">
         <div className="border-2 dark:border-primary-foreground/50 rounded-lg overflow-hidden">
