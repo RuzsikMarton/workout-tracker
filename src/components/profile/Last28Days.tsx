@@ -2,6 +2,7 @@
 
 import { Last28DaysWorkoutDataType } from "@/types/workouts";
 import { useTranslations } from "next-intl";
+import { Activity, Clock3, Dumbbell, Layers3 } from "lucide-react";
 
 const Last28Days = ({
   data,
@@ -12,62 +13,58 @@ const Last28Days = ({
 }) => {
   const t = useTranslations("profile.last28Days");
 
-  if (!data.length)
-    return (
-      <div className="profile-card h-full flex-center">
-        <span className="text-muted-foreground text-center">{t("noData")}</span>
-      </div>
-    );
+  const stats = [
+    { label: t("workoutLabel"), value: workoutCount, icon: Activity },
+    {
+      label: t("volumeLabel"),
+      value: data.reduce((sum, workout) => sum + workout.totalVolume, 0),
+      unit: "kg",
+      icon: Dumbbell,
+    },
+    {
+      label: t("durationLabel"),
+      value: Math.round(
+        data.reduce((sum, workout) => sum + (workout.duration ?? 0), 0) / 60,
+      ),
+      unit: "min",
+      icon: Clock3,
+    },
+    {
+      label: t("exercisesLabel"),
+      value: data.reduce(
+        (sum, workout) => sum + workout._count.workoutExercises,
+        0,
+      ),
+      icon: Layers3,
+    },
+  ];
+
   return (
-    <div className="profile-card h-full">
-      <h1 className="text-2xl font-bold mb-6">{t("title")}</h1>
-      <div className="grid grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">
-            {t("workoutLabel")}
-          </span>
-          <span className="text-2xl font-bold text-brand-primary">
-            {workoutCount}
-          </span>
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">
-            {t("volumeLabel")}
-          </span>
-          <span className="text-2xl font-bold text-brand-primary">
-            {data.reduce((sum, workout) => sum + workout.totalVolume, 0)}{" "}
-            <span className="text-base font-normal text-muted-foreground">
-              kg
-            </span>
-          </span>
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">
-            {t("durationLabel")}
-          </span>
-          <span className="text-2xl font-bold text-brand-primary">
-            {Math.round(
-              data.reduce((sum, workout) => sum + (workout.duration ?? 0), 0) /
-                60,
-            )}{" "}
-            <span className="text-base font-normal text-muted-foreground">
-              min
-            </span>
-          </span>
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm text-muted-foreground">
-            {t("exercisesLabel")}
-          </span>
-          <span className="text-2xl font-bold text-brand-primary">
-            {data.reduce(
-              (sum, workout) => sum + workout._count.workoutExercises,
-              0,
-            )}
-          </span>
-        </div>
+    <section className="h-full rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
+      <h2 className="text-lg font-semibold tracking-tight">{t("title")}</h2>
+      {!data.length && (
+        <p className="mt-2 text-sm text-muted-foreground">{t("noData")}</p>
+      )}
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        {stats.map(({ label, value, unit, icon: Icon }) => (
+          <div key={label} className="min-w-0 rounded-xl bg-muted/60 p-4">
+            <Icon
+              className="mb-3 size-4 text-brand-primary dark:text-brand-accent"
+              aria-hidden="true"
+            />
+            <p className="text-sm text-muted-foreground">{label}</p>
+            <p className="mt-1 break-words text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">
+              {value}{" "}
+              {unit && (
+                <span className="text-sm font-medium text-muted-foreground">
+                  {unit}
+                </span>
+              )}
+            </p>
+          </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

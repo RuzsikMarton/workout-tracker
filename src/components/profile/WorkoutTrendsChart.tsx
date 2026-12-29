@@ -8,7 +8,7 @@ import {
   type ChartConfig,
 } from "../ui/chart";
 import { ChartWorkout } from "@/types";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 function formatWorkoutData(workouts: ChartWorkout[]) {
@@ -46,6 +46,7 @@ function formatWorkoutData(workouts: ChartWorkout[]) {
 
 const WorkoutTrendsChart = ({ workouts }: { workouts: ChartWorkout[] }) => {
   const t = useTranslations("profile.workoutTrendsChart");
+  const periodT = useTranslations("profile.last28Days");
 
   const chartConfig = {
     volume: {
@@ -57,78 +58,112 @@ const WorkoutTrendsChart = ({ workouts }: { workouts: ChartWorkout[] }) => {
       color: "var(--brand-hover)",
     },
   } satisfies ChartConfig;
-  if (workouts.length === 0) {
-    return (
-      <div className="profile-card h-full col-center text-muted-foreground">
-        <BarChart3 className="mx-auto mb-4" size={48} />
-        <h1 className="text-primary font-semibold">{t("noData")}</h1>
-        <p>{t.rich("description", { br: () => <br /> })}</p>
-      </div>
-    );
-  }
   const chartData = formatWorkoutData(workouts);
 
   return (
-    <div className="profile-card h-full">
-      <h1 className="text-2xl font-bold mb-4">{t("title")}</h1>
-      <div>
-        <ChartContainer config={chartConfig}>
-          <AreaChart accessibilityLayer data={chartData}>
-            <CartesianGrid vertical={false} strokeDasharray="3 3" />
-            <XAxis
-              dataKey="date"
-              tickLine={false}
-              tickMargin={10}
-              axisLine={false}
-              tick={{ fontSize: 12 }}
+    <section className="h-full rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="rounded-xl bg-brand-primary/10 p-2.5 text-brand-primary dark:text-brand-accent">
+            <TrendingUp className="size-5" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold tracking-tight">
+              {t("title")}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {periodT("title")}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <span
+              className="size-2 rounded-full bg-chart-3"
+              aria-hidden="true"
             />
-            <YAxis
-              yAxisId="left"
-              tickLine={false}
-              axisLine={false}
-              tick={{ fontSize: 12 }}
+            {t("volume")}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span
+              className="size-2 rounded-full bg-brand-hover"
+              aria-hidden="true"
             />
-            <YAxis
-              yAxisId="right"
-              orientation="right"
-              tickLine={false}
-              axisLine={false}
-              tick={{ fontSize: 12 }}
-            />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  labelFormatter={(_, payload) => {
-                    if (payload && payload[0]) {
-                      return payload[0].payload.date;
-                    }
-                    return "";
-                  }}
-                />
-              }
-            />
-            <Area
-              yAxisId="left"
-              type="monotone"
-              dataKey="volume"
-              stroke={chartConfig.volume.color}
-              fill={chartConfig.volume.color}
-              fillOpacity={0.2}
-              strokeWidth={2}
-            />
-            <Area
-              yAxisId="right"
-              type="monotone"
-              dataKey="duration"
-              stroke={chartConfig.duration.color}
-              fill={chartConfig.duration.color}
-              fillOpacity={0.2}
-              strokeWidth={2}
-            />
-          </AreaChart>
-        </ChartContainer>
+            {t("duration")}
+          </span>
+        </div>
       </div>
-    </div>
+      {workouts.length === 0 ? (
+        <div className="flex h-56 flex-col items-center justify-center text-center text-muted-foreground">
+          <BarChart3 className="mb-3 size-8" aria-hidden="true" />
+          <p className="font-semibold text-foreground">{t("noData")}</p>
+          <p className="mt-1 text-sm">
+            {t.rich("description", { br: () => <br /> })}
+          </p>
+        </div>
+      ) : (
+        <div className="mt-5">
+          <ChartContainer
+            config={chartConfig}
+            className="aspect-auto h-56 w-full"
+          >
+            <AreaChart accessibilityLayer data={chartData}>
+              <CartesianGrid vertical={false} strokeDasharray="3 3" />
+              <XAxis
+                dataKey="date"
+                tickLine={false}
+                tickMargin={10}
+                axisLine={false}
+                tick={{ fontSize: 12 }}
+              />
+              <YAxis
+                yAxisId="left"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12 }}
+              />
+              <YAxis
+                yAxisId="right"
+                orientation="right"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12 }}
+              />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    labelFormatter={(_, payload) => {
+                      if (payload && payload[0]) {
+                        return payload[0].payload.date;
+                      }
+                      return "";
+                    }}
+                  />
+                }
+              />
+              <Area
+                yAxisId="left"
+                type="monotone"
+                dataKey="volume"
+                stroke={chartConfig.volume.color}
+                fill={chartConfig.volume.color}
+                fillOpacity={0.2}
+                strokeWidth={2}
+              />
+              <Area
+                yAxisId="right"
+                type="monotone"
+                dataKey="duration"
+                stroke={chartConfig.duration.color}
+                fill={chartConfig.duration.color}
+                fillOpacity={0.2}
+                strokeWidth={2}
+              />
+            </AreaChart>
+          </ChartContainer>
+        </div>
+      )}
+    </section>
   );
 };
 

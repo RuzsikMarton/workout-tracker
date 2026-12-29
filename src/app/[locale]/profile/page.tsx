@@ -4,28 +4,45 @@ import WorkoutChart from "@/components/profile/WorkoutChart";
 import WorkoutTrendsChart from "@/components/profile/WorkoutTrendsChart";
 import { requireSessionOrRedirect } from "@/lib/auth-helpers";
 import { getUserProfile } from "@/lib/data/get-profile";
+import { getTranslations } from "next-intl/server";
 
 const ProfilePage = async () => {
   const session = await requireSessionOrRedirect();
-  const data = await getUserProfile(session.user.id);
+  const [data, t] = await Promise.all([
+    getUserProfile(session.user.id),
+    getTranslations("profile.page"),
+  ]);
 
   return (
     <main className="page-main app-layout">
-      <div className="page-container py-4 grid grid-cols-12 gap-4">
-        <div className="col-span-12 md:col-span-6 order-0 ">
-          <UserCard user={session.user} totalWorkouts={data.totalWorkouts} />
+      <div className="page-container py-8 md:py-12">
+        <div className="mb-8">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary dark:text-brand-accent">
+            {t("eyebrow")}
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            {t("title")}
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+            {t("description")}
+          </p>
         </div>
-        <div className="col-span-12 md:col-span-6 order-2 md:order-1 ">
-          <WorkoutChart workouts={data.last28} />
-        </div>
-        <div className="col-span-12 md:col-span-4 order-1 md:order-2">
-          <Last28Days
-            data={data.last28}
-            workoutCount={data.last28WorkoutCount}
-          />
-        </div>
-        <div className="col-span-12 md:col-span-8 order-4">
-          <WorkoutTrendsChart workouts={data.last28} />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+          <div className="min-w-0 lg:col-span-5">
+            <UserCard user={session.user} totalWorkouts={data.totalWorkouts} />
+          </div>
+          <div className="min-w-0 lg:col-span-7">
+            <Last28Days
+              data={data.last28}
+              workoutCount={data.last28WorkoutCount}
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-5">
+            <WorkoutChart workouts={data.last28} />
+          </div>
+          <div className="min-w-0 lg:col-span-7">
+            <WorkoutTrendsChart workouts={data.last28} />
+          </div>
         </div>
       </div>
     </main>

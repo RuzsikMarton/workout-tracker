@@ -299,6 +299,11 @@
     "cancelButton": "Cancel"
   },
   "profile": {
+    "page": {
+      "eyebrow": "Your space",
+      "title": "Your profile",
+      "description": "Your account details and training activity, all in one place."
+    },
     "userCard": {
       "title": "User Information",
       "nameLabel": "Name",

@@ -299,6 +299,11 @@
     "cancelButton": "Mégse"
   },
   "profile": {
+    "page": {
+      "eyebrow": "Saját felület",
+      "title": "Profilod",
+      "description": "A fiókadataid és az edzéseid áttekintése egy helyen."
+    },
     "userCard": {
       "title": "Felhasználói adatok",
       "nameLabel": "Név",

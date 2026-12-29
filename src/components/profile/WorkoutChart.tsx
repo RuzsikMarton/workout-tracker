@@ -9,6 +9,7 @@ import {
 } from "../ui/chart";
 import { ChartWorkout } from "@/types/workouts";
 import { useTranslations } from "next-intl";
+import { ChartColumnIncreasing } from "lucide-react";
 
 function getLast28Chart(workouts: ChartWorkout[], t: (key: string) => string) {
   const now = new Date();
@@ -35,6 +36,7 @@ function getLast28Chart(workouts: ChartWorkout[], t: (key: string) => string) {
 
 const WorkoutChart = ({ workouts }: { workouts: ChartWorkout[] }) => {
   const t = useTranslations("profile.workoutChart");
+  const periodT = useTranslations("profile.last28Days");
   const chartData = getLast28Chart(workouts, t);
 
   const chartConfig = {
@@ -45,10 +47,23 @@ const WorkoutChart = ({ workouts }: { workouts: ChartWorkout[] }) => {
   } satisfies ChartConfig;
 
   return (
-    <div className="profile-card h-full">
-      <h1 className="text-2xl font-bold mb-4">{t("title")}</h1>
-      <div>
-        <ChartContainer config={chartConfig}>
+    <section className="h-full rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
+      <div className="flex items-start gap-3">
+        <div className="rounded-xl bg-brand-primary/10 p-2.5 text-brand-primary dark:text-brand-accent">
+          <ChartColumnIncreasing className="size-5" aria-hidden="true" />
+        </div>
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight">{t("title")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {periodT("title")}
+          </p>
+        </div>
+      </div>
+      <div className="mt-5">
+        <ChartContainer
+          config={chartConfig}
+          className="aspect-auto h-56 w-full"
+        >
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -68,7 +83,12 @@ const WorkoutChart = ({ workouts }: { workouts: ChartWorkout[] }) => {
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
-            <Bar dataKey={"count"} fill={chartConfig.count.color} radius={8}>
+            <Bar
+              dataKey={"count"}
+              fill={chartConfig.count.color}
+              radius={8}
+              maxBarSize={48}
+            >
               <LabelList
                 position={"top"}
                 offset={8}
@@ -79,7 +99,7 @@ const WorkoutChart = ({ workouts }: { workouts: ChartWorkout[] }) => {
           </BarChart>
         </ChartContainer>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -299,6 +299,11 @@
     "cancelButton": "Zrušiť"
   },
   "profile": {
+    "page": {
+      "eyebrow": "Váš priestor",
+      "title": "Váš profil",
+      "description": "Údaje o vašom účte a prehľad tréningov na jednom mieste."
+    },
     "userCard": {
       "title": "Užívateľské informácie",
       "nameLabel": "Názov",
